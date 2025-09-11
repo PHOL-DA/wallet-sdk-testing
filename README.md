@@ -1,7 +1,7 @@
 # Setup
 
-`yarn install`
-`yarn build`
+1. `yarn install`
+2. `yarn build`
 ^--- this might return some errors
 
 # How to use to support clients
