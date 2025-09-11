@@ -1,0 +1,26 @@
+{
+    "name": "docs-wallet-integration-guide-examples",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Example typescripts to be used in combination with the wallet integration guide.",
+    "author": "Phillip Olesen <phillip.olesen@digitalasset.com>",
+    "license": "Apache-2.0",
+    "packageManager": "yarn@4.9.4",
+    "type": "module",
+    "scripts": {
+        "build": "tsc -b",
+        "clean": "tsc -b --clean",
+        "run-1": "tsx script.ts | pino-pretty"
+    },
+    "devDependencies": {
+        "tsx": "^4.20.3",
+        "typescript": "^5.8.3"
+    },
+    "dependencies": {
+        "@canton-network/wallet-sdk": "^0.4.0",
+        "@types/node": "^24.3.0",
+        "pino": "9.7.0",
+        "pino-pretty": "^13.0.0",
+        "uuid": "^11.1.0"
+    }
+}

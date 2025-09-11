@@ -1,0 +1,8 @@
+{
+    "compilerOptions": {
+        "rootDir": ".",
+        "module": "nodenext",
+        "noEmit": true
+    },
+    "include": ["script.ts"]
+}
