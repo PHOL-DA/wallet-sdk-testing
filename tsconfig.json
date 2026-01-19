@@ -1,7 +1,13 @@
 {
     "compilerOptions": {
         "rootDir": ".",
-        "module": "nodenext",
+        "target": "ES2022",
+        "lib": ["ES2023"],
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
         "noEmit": true
     },
     "include": ["script.ts"]

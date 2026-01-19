@@ -17,7 +17,12 @@
         "typescript": "^5.8.3"
     },
     "dependencies": {
-        "@canton-network/wallet-sdk": "^0.4.0",
+        "@canton-network/core-rpc-transport": "^0.2.3",
+        "@canton-network/core-wallet-auth": "^0.17.2",
+        "@canton-network/core-wallet-dapp-rpc-client": "^0.20.1",
+        "@canton-network/core-wallet-user-rpc-client": "^0.20.1",
+        "@canton-network/dapp-sdk": "^0.19.0",
+        "@canton-network/wallet-sdk": "^0.20.0",
         "@types/node": "^24.3.0",
         "pino": "9.7.0",
         "pino-pretty": "^13.0.0",
