@@ -1,0 +1,76 @@
+(node:752764) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[15:56:14.562] INFO (key-pair test/752764): All keypairs are unique
+[15:56:14.563] INFO (key-pair test/752764): Allocating alice with public key vabQdmgMzqVMokTnJTZZfzp2UE0V5fK3JzhOGtwwRy8=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key r5SJZ7BP7kChRCGxQuyV1qgWt1wVbPyLtWGIBq4I/V8=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 9QFj/N11P+t2X1Wd2d8f3UN+HdyDWUXoVUvNFbf6v6w=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key bNCSoFuOHCxwEUGnpxLY4uJt6eOx98PccQFAMllEmts=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 3i+IH+i0V3Ls7Tp8BY86Rnl1M1aWspQ8pR5S8lj2M6I=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key FFcVZThPtmRwdY1w6r3CHYob4FQfNJu2Xqr7dd2qlg0=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key kZc5PIvF+wFcT1Uep4HSdYTKVpwPy6YPpYDzyziMzyI=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key rzBOiy+BdYYypAu3yyRTqQxro6wkFqMKyhN+1KsNArM=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key sXgT6QqRizwsOcPLgChUGZzBQ3V13ZErSO1j7sSByTs=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key gSNylD86RKnZ5LDaqpkWAezshVKxLGhDffzYJRQx464=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 2hEzG4Tz7l7BSoy9BsUOBbfGOucpiIZ0JMv/mkuPqNQ=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key GwcQxPtEykKkg6SJ1YLWGVzg+eQPDd4C+YUuqlYKMAQ=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key d7EC1C9CskeiWeBDfxda0wlVAqtVVIcikuFySafW5J0=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key dIpq7IlgAEJnQpLC0Em+0gtvz5zF1ISFZY6sVY97DSw=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key ZlAokT75+JoE9JgbUlWYYFiidUUSNLK5pujOj47FZ8w=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key A72jA4pN4zvqGlruQk/fCRJSuZIOUa8RIl3fC9dBxQA=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 2szGtGsaHAfYh7sI8S41JcHm29AZeby4O7+oEaAshxU=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key YBg6eij8NwvmrieQkdB0ZznsD1AMfJ13wPx6wZigqPs=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key wLXG/erPMdbfV1m/Tg2oNEgAMKqwlB58ci9lno8yGnc=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key g4a0z7i/foqlemBj4xjdZsB5AU3609gQzPfj0qlb/Fk=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key GkEH0i8O1ODndWE3b9WBQsyZjPwJbOqZjF6fun7dVEY=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key rdv/nOm+HRoN/IQRxut20J2rtHZ8d9wkvXOBXMqechs=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key aDu1qsfXEfvIn21IjI+hlfs8kr5zCW7J7YFZ54A1hnE=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key SR2UuZUKWFbq1Iw/q1iaYW9oZUcND+7xKWk2qwfnZkI=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key m3cCOE+cjC5XaeXZ+4i6zA/66MDBb2qpSOpO/kZOle8=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key tFIMTG/wSd7V9WMEuN76AoQ6tvyMiW2XbRwdaQ56ZKA=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key D67BrJCEGICYBaw68wFlZLih7hu28d3yGcASbB3KCpE=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key HI9UgRtc5oE7WQtXG/q6YDnl6w2Lliu8SUBe71jTs0c=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 9g/EM7JqijN91yUTbpp/Iig1zE/hZREhK5QernNkW/8=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 5F8kQpWAEqa/fPBz3AIlt32uF0gHjMdy4iIwQSwJONI=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key teIAcdU0BqRIrH5AnSuKZBPcAYb1dO65I6RTfE1d2fo=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key FcATsjQ+JlVKRCj9Y/msZHGIkfYQVcSTUgPcuCguEDo=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key JMsQMR5RpeT38VsHdfez74kcFyvFEeXAQhOFnAfIbII=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key UgIAvsrUArWt5sRMgepn0XwSENn524p+oZG93EzPKLo=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key OTPE0f56WwQdL0qrL7u0xe2342rD5f+g4LrmwC9ILjI=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key saQkKo3rExDi2AxL+bnD8GwMe4VrXstjbkKAQtAB1ik=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key Sl73UW17FcqMkbQJEdzJYazozMdoZ25HwXSAAOBMg/4=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key kRfN9zVrZdAUAgHqmh3UtqfbAtusvTtu+726T2+oxoY=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key N9MI5wRNnfSLlpiyifH9Ywjai7PAfz2X4w42ka473kw=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key JbsFkwqVwGUc3gaI6qAe8aqxi60TPst1DAOOGwvooyM=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key 8Ak14B4LCWXHdVu8eqrjYQzixs4FjmbVdsAU+LIeIgM=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key tKXddl5Uh00aaRfGcKsfz/G5YyJUxV9ORuGVgXhezZA=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key sIBc3MljpRlQeZRsPZEcw73gRlmc5WAJ7Oeic0N2wAg=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key PykmgbzbNiN8c0YqCNnYt2IvHgSS9nyhEemeaNHlMxM=
+[15:56:14.564] INFO (key-pair test/752764): Allocating alice with public key r8uTly4EL9ku8bIsLRUAiYOMQscdzgMfj9n3+dPvF0w=
+[15:56:14.565] INFO (key-pair test/752764): Allocating alice with public key oZaNCHSJixjanAZJd5L2h5uhwbvAlVt/oYhQlNwbaMQ=
+[15:56:14.565] INFO (key-pair test/752764): Allocating alice with public key i+01LrcSmwQ1wqCKvHBjJ88AuXMHA9HFb9sFT588N9Q=
+[15:56:14.565] INFO (key-pair test/752764): Allocating alice with public key 4vHxODV1E4gwEL5uyp6DOJwER9Y5dHjK+dMFACR3QVI=
+[15:56:14.565] INFO (key-pair test/752764): Allocating alice with public key r05Fed4U3J9wHsMeGcU3pJW5cK+m41R0FbWuEhrl7a0=
+[15:56:14.565] INFO (key-pair test/752764): Allocating alice with public key MPdoLiiLKMk/PZ8Hmo+btv11aee10S+4M6GFDWKZtWQ=
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+{
+  code: 'REQUEST_ALREADY_IN_FLIGHT',
+  cause: 'Request with ID 12206ce68055106a42d9268296f351dcb55ca18477a31b3abad64b5f389d23efdfa6 is already in flight: Party alice is in the process of being allocated on this node.',
+  correlationId: null,
+  traceId: '0c736bbb9047f2399caae41ca73126f9',
+  context: {
+    participant: "'app-user'",
+    definite_answer: 'false',
+    tid: '0c736bbb9047f2399caae41ca73126f9',
+    category: '2'
+  },
+  resources: [],
+  errorCategory: 2,
+  grpcCodeValue: 10,
+  retryInfo: '1 second',
+  definiteAnswer: null
+}
+
+Node.js v22.16.0

@@ -5,55 +5,48 @@ import {
     localNetTopologyDefault,
     localNetTokenStandardDefault,
     createKeyPair,
-    signTransactionHash,
-    TopologyController,
-    localValidatorDefault
+    localNetStaticConfig,
 } from '@canton-network/wallet-sdk'
-// Node cannot resolve subdomain.localhost, therefore add the following mapping to your /etc/hosts
-// 127.0.0.1   scan.localhost
-// 127.0.0.1   wallet.localhost
-export const LOCALNET_SCAN_API_URL = new URL(
-    'http://scan.localhost:4000/api/scan'
-)
-export const LOCALNET_REGISTRY_API_URL = new URL('http://scan.localhost:4000')
-
+import { pino } from 'pino'
 import { v4 } from 'uuid'
+
+const logger = pino({ name: 'key-pair test', level: 'info' })
 
 // it is important to configure the SDK correctly else you might run into connectivity or authentication issues
 const sdk = new WalletSDKImpl().configure({
-    logger: console,
+    logger,
     authFactory: localNetAuthDefault,
     ledgerFactory: localNetLedgerDefault,
     topologyFactory: localNetTopologyDefault,
     tokenStandardFactory: localNetTokenStandardDefault,
-    validatorFactory: localValidatorDefault,
 })
 
 await sdk.connect()
-await sdk.connectTopology(LOCALNET_SCAN_API_URL)
 
-const { publicKey, privateKey } = TopologyController.createNewKeyPair()
+await sdk.connectAdmin()
+await sdk.connectTopology(localNetStaticConfig.LOCALNET_SCAN_PROXY_API_URL)
 
-const fingerPrint = TopologyController.createFingerprintFromPublicKey(publicKey)
-
-console.log("publicKey is " + publicKey)
-
-console.log("fingerPrint is " + fingerPrint)
-console.log(`[${new Date().toISOString()}] privateKey is ${privateKey}`)
-
-const partyHint = 'my-wallet-1'
-const allocatedParty = await sdk.topology?.prepareSignAndSubmitExternalParty(
-    privateKey,
-    partyHint
-)
-
-
-console.log(`[${new Date().toISOString()}] partyId is ${allocatedParty.partyId}`)
-
-sdk.validator?.setPartyId(allocatedParty.partyId)
-
-try {
-    await sdk.validator?.externalPartyPreApprovalSetup(privateKey)
-} catch (error) {
-    console.error("Error during external party pre-approval setup:", error)
+async function allocateParty(keypair: ReturnType<typeof createKeyPair>, name: string) {
+    logger.info(`Allocating ${name} with public key ${keypair.publicKey}`)
+    const sender = await sdk.userLedger?.signAndAllocateExternalParty(
+        keypair.privateKey,
+        name
+    )
+    logger.info(`Allocated ${name}`)
+    return sender
 }
+
+// Generate 50 keypairs
+const keypairs = Array.from({ length: 50 }, () => createKeyPair())
+
+// Check that no two keypairs are the same
+const privateKeys = new Set(keypairs.map(kp => kp.privateKey))
+if (privateKeys.size !== keypairs.length) {
+    throw new Error('Duplicate keypairs detected!')
+}
+logger.info('All keypairs are unique')
+
+const promises = keypairs.map((keypair, i) => allocateParty(keypair, `alice`))
+await Promise.all(promises)
+logger.info('All 50 alices allocated')
+
