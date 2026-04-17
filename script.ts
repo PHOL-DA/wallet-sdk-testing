@@ -5,55 +5,118 @@ import {
     localNetTopologyDefault,
     localNetTokenStandardDefault,
     createKeyPair,
-    signTransactionHash,
-    TopologyController,
-    localValidatorDefault
+    localNetStaticConfig,
 } from '@canton-network/wallet-sdk'
-// Node cannot resolve subdomain.localhost, therefore add the following mapping to your /etc/hosts
-// 127.0.0.1   scan.localhost
-// 127.0.0.1   wallet.localhost
-export const LOCALNET_SCAN_API_URL = new URL(
-    'http://scan.localhost:4000/api/scan'
-)
-export const LOCALNET_REGISTRY_API_URL = new URL('http://scan.localhost:4000')
-
+import { pino } from 'pino'
 import { v4 } from 'uuid'
+import fs from 'fs/promises'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const UTILITIES_DARS_DIR = 'utilities-dars'
+const TRANSFER_PREAPPROVAL_TEMPLATE =
+    '#utility-registry-app-v0:Utility.Registry.App.V0.Model.TransferPreapproval:TransferPreapproval'
+const INSTRUMENT_IDS = ['INST']
+
+const logger = pino({
+    name: 'upload-dars-and-transfer-preapproval',
+    level: 'info',
+})
 
 // it is important to configure the SDK correctly else you might run into connectivity or authentication issues
 const sdk = new WalletSDKImpl().configure({
-    logger: console,
+    logger,
     authFactory: localNetAuthDefault,
     ledgerFactory: localNetLedgerDefault,
     topologyFactory: localNetTopologyDefault,
     tokenStandardFactory: localNetTokenStandardDefault,
-    validatorFactory: localValidatorDefault,
 })
 
+logger.info('SDK initialized')
+
 await sdk.connect()
-await sdk.connectTopology(LOCALNET_SCAN_API_URL)
+logger.info('Connected to ledger')
 
-const { publicKey, privateKey } = TopologyController.createNewKeyPair()
+await sdk.connectAdmin()
+await sdk.connectTopology(localNetStaticConfig.LOCALNET_SCAN_PROXY_API_URL)
 
-const fingerPrint = TopologyController.createFingerprintFromPublicKey(publicKey)
+const here = path.dirname(fileURLToPath(import.meta.url))
 
-console.log("publicKey is " + publicKey)
+const utilitiesDarsPath = path.join(here, UTILITIES_DARS_DIR)
+const darFiles = (await fs.readdir(utilitiesDarsPath))
+    .filter((fileName: string) => fileName.endsWith('.dar'))
+    .sort((a: string, b: string) => a.localeCompare(b))
 
-console.log("fingerPrint is " + fingerPrint)
-console.log(`[${new Date().toISOString()}] privateKey is ${privateKey}`)
+if (darFiles.length === 0) {
+    throw new Error(`No .dar files found in ${utilitiesDarsPath}`)
+}
 
-const partyHint = 'my-wallet-1'
-const allocatedParty = await sdk.topology?.prepareSignAndSubmitExternalParty(
-    privateKey,
-    partyHint
+for (const darFileName of darFiles) {
+    const darPath = path.join(utilitiesDarsPath, darFileName)
+    try {
+        const darBytes = await fs.readFile(darPath)
+        await sdk.adminLedger!.uploadDar(darBytes)
+        logger.info({ darFileName }, 'DAR uploaded')
+    } catch (error: any) {
+        const message =
+            error instanceof Error ? error.message : JSON.stringify(error)
+        const alreadyUploaded =
+            message.includes('ALREADY_EXISTS') ||
+            message.includes('already exists') ||
+            message.includes('PACKAGE_ALREADY_EXISTS')
+
+        if (alreadyUploaded) {
+            logger.info({ darFileName }, 'DAR already uploaded, skipping')
+            continue
+        }
+
+        logger.error({ error, darFileName }, 'Failed to upload DAR')
+        throw error
+    }
+}
+
+logger.info({ count: darFiles.length }, 'Finished DAR upload step')
+
+const keyPairReceiver = createKeyPair()
+const keyPairOperator = createKeyPair()
+const keyPairInstrumentAdmin = createKeyPair()
+
+const receiver = await sdk.userLedger!.signAndAllocateExternalParty(
+    keyPairReceiver.privateKey,
+    'receiver'
+)
+const operator = await sdk.userLedger!.signAndAllocateExternalParty(
+    keyPairOperator.privateKey,
+    'operator'
+)
+const instrumentAdmin = await sdk.userLedger!.signAndAllocateExternalParty(
+    keyPairInstrumentAdmin.privateKey,
+    'instrument-admin'
 )
 
+logger.info({ partyId: receiver.partyId }, 'Created receiver party')
+logger.info({ partyId: operator.partyId }, 'Created operator party')
+logger.info({ partyId: instrumentAdmin.partyId }, 'Created instrument admin party')
 
-console.log(`[${new Date().toISOString()}] partyId is ${allocatedParty.partyId}`)
+await sdk.setPartyId(receiver.partyId)
 
-sdk.validator?.setPartyId(allocatedParty.partyId)
-
-try {
-    await sdk.validator?.externalPartyPreApprovalSetup(privateKey)
-} catch (error) {
-    console.error("Error during external party pre-approval setup:", error)
+// This uses a custom CreateCommand payload.
+const createTransferPreapprovalCmd = {
+    CreateCommand: {
+        templateId: TRANSFER_PREAPPROVAL_TEMPLATE,
+        createArguments: {
+            operator: operator.partyId,
+            receiver: receiver.partyId,
+            instrumentAdmin: instrumentAdmin.partyId,
+            instrumentAllowances: INSTRUMENT_IDS.map((id) => ({ id })),
+        },
+    },
 }
+
+await sdk.userLedger!.prepareSignExecuteAndWaitFor(
+    createTransferPreapprovalCmd,
+    keyPairReceiver.privateKey,
+    v4()
+)
+
+logger.info('Created TransferPreapproval contract')
