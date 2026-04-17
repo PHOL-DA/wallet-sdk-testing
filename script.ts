@@ -16,6 +16,7 @@ import { fileURLToPath } from 'url'
 const UTILITIES_DARS_DIR = 'utilities-dars'
 const TRANSFER_PREAPPROVAL_TEMPLATE =
     '#utility-registry-app-v0:Utility.Registry.App.V0.Model.TransferPreapproval:TransferPreapproval'
+// include here which instruments you want the preapproval for
 const INSTRUMENT_IDS = ['INST']
 
 const logger = pino({
@@ -85,10 +86,14 @@ const receiver = await sdk.userLedger!.signAndAllocateExternalParty(
     keyPairReceiver.privateKey,
     'receiver'
 )
+
+// operator and instrument admin should be fetched and not created
 const operator = await sdk.userLedger!.signAndAllocateExternalParty(
     keyPairOperator.privateKey,
     'operator'
 )
+
+// operator and instrument admin should be fetched and not created
 const instrumentAdmin = await sdk.userLedger!.signAndAllocateExternalParty(
     keyPairInstrumentAdmin.privateKey,
     'instrument-admin'
