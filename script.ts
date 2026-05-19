@@ -1,59 +1,69 @@
-import {
-    WalletSDKImpl,
-    localNetAuthDefault,
-    localNetLedgerDefault,
-    localNetTopologyDefault,
-    localNetTokenStandardDefault,
-    createKeyPair,
-    signTransactionHash,
-    TopologyController,
-    localValidatorDefault
-} from '@canton-network/wallet-sdk'
-// Node cannot resolve subdomain.localhost, therefore add the following mapping to your /etc/hosts
-// 127.0.0.1   scan.localhost
-// 127.0.0.1   wallet.localhost
-export const LOCALNET_SCAN_API_URL = new URL(
-    'http://scan.localhost:4000/api/scan'
-)
-export const LOCALNET_REGISTRY_API_URL = new URL('http://scan.localhost:4000')
+import { SDK, localNetStaticConfig } from '@canton-network/wallet-sdk';
+import { v4 as uuidv4 } from 'uuid';
 
-import { v4 } from 'uuid'
+async function main() {
+    const auth = {
+        method: 'self_signed',
+        issuer: 'unsafe-auth',
+        credentials: {
+            clientId: 'ledger-api-user',
+            clientSecret: 'unsafe',
+            audience: 'https://canton.network.global',
+            scope: '',
+        },
+    };
+    const validatorBaseUrl = "http://127.0.0.1:2000";
+    const sdk = await SDK.create({
+        auth:auth,
+        ledgerClientUrl: 'http://127.0.0.1:2975',
+        token: {
+            validatorUrl: `${validatorBaseUrl}/api/validator`,
+            registries: [`${validatorBaseUrl}/api/validator/v0/scan-proxy`],
+            auth: auth,
+        },
+        amulet: {
+            validatorUrl: `${validatorBaseUrl}/api/validator`,
+            scanApiUrl: 'https://scan.sv-1.global.canton.network.sync.global/api/scan',
+            auth: auth,
+            registryUrl: `${validatorBaseUrl}/api/validator/v0/scan-proxy`,
+        },
+        asset: {
+            registries: [new URL(`${validatorBaseUrl}/api/validator/v0/scan-proxy`)],
+            auth: auth,
+        },
+    });
 
-// it is important to configure the SDK correctly else you might run into connectivity or authentication issues
-const sdk = new WalletSDKImpl().configure({
-    logger: console,
-    authFactory: localNetAuthDefault,
-    ledgerFactory: localNetLedgerDefault,
-    topologyFactory: localNetTopologyDefault,
-    tokenStandardFactory: localNetTokenStandardDefault,
-    validatorFactory: localValidatorDefault,
-})
+    const {publicKey, privateKey} =  sdk.keys.generate()
 
-await sdk.connect()
-await sdk.connectTopology(LOCALNET_SCAN_API_URL)
+    const partyHint="test";
+    
+    const allocatedParty = await  sdk.party.external.create(publicKey, {partyHint}).sign(privateKey).execute()
 
-const { publicKey, privateKey } = TopologyController.createNewKeyPair()
+    console.log(`[newAddress] partyId is ${allocatedParty.partyId}`)
 
-const fingerPrint = TopologyController.createFingerprintFromPublicKey(publicKey)
+    const transferPreApprovalProposal =
+        await sdk.amulet.preapproval.command.create({
+            parties: {
+                receiver: allocatedParty.partyId,
+            }
+        });
 
-console.log("publicKey is " + publicKey)
+    const transferPreApprovalProposalInfo = JSON.stringify(transferPreApprovalProposal, null, 2);
+    console.log(`[newAddress] transferPreApprovalProposal is ${transferPreApprovalProposalInfo}`);
 
-console.log("fingerPrint is " + fingerPrint)
-console.log(`[${new Date().toISOString()}] privateKey is ${privateKey}`)
+    const result_transferPre= await sdk.ledger
+        .prepare({
+            partyId: allocatedParty.partyId,
+            commands: transferPreApprovalProposal,
+            commandId:uuidv4()
+        })
+        .sign(privateKey)
+        .execute({ partyId: allocatedParty.partyId })
 
-const partyHint = 'my-wallet-1'
-const allocatedParty = await sdk.topology?.prepareSignAndSubmitExternalParty(
-    privateKey,
-    partyHint
-)
+    const resultInfo = JSON.stringify(result_transferPre, null, 2);
 
-
-console.log(`[${new Date().toISOString()}] partyId is ${allocatedParty.partyId}`)
-
-sdk.validator?.setPartyId(allocatedParty.partyId)
-
-try {
-    await sdk.validator?.externalPartyPreApprovalSetup(privateKey)
-} catch (error) {
-    console.error("Error during external party pre-approval setup:", error)
+    console.log(`result is ${resultInfo}`)
 }
+main().catch(err => {
+    console.error('Error initializing SDK:', err);
+});
